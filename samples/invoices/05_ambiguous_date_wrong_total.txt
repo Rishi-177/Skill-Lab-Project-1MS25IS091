@@ -1,0 +1,11 @@
+Valley Courier Services
+Invoice No: VCS-712
+Date: 04/05/2026
+
+Same-Day Freight | Qty: 3 | Unit Price: 30.00 | Amount: 90.00
+Packaging Materials | Qty: 1 | Unit Price: 10.00 | Amount: 10.00
+
+Subtotal: 100.00
+Loyalty Rebate (other charges): -5.00
+Tax: 8.00
+Total: 110.00

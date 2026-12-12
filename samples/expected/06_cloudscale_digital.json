@@ -1,0 +1,41 @@
+{
+  "layout": "digital_pdf",
+  "invoice": {
+    "vendor": "CloudScale Infrastructure Inc.",
+    "invoice_number": "CS-77310",
+    "date_raw": "2026-09-30",
+    "date": "2026-09-30",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Compute Cluster Nodes",
+        "quantity": 4.0,
+        "unit_price": 125.0,
+        "amount": 500.0
+      },
+      {
+        "description": "Managed Object Storage",
+        "quantity": 2.0,
+        "unit_price": 45.0,
+        "amount": 90.0
+      },
+      {
+        "description": "Dedicated Support Plan",
+        "quantity": 1.0,
+        "unit_price": 110.0,
+        "amount": 110.0
+      }
+    ],
+    "subtotal": 700.0,
+    "discount": null,
+    "tax": 56.0,
+    "other_charges": null,
+    "total": 756.0,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": false,
+    "needs_review": false,
+    "flag_codes": []
+  }
+}

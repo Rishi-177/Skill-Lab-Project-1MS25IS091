@@ -1,0 +1,12 @@
+Northwind Advisory LLC
+Invoice Number: NW-2026-088
+Date: Nov 12, 2026
+Currency: USD
+
+Architecture Review | Qty: 6 | Unit Price: 150.00 | Amount: 900.00
+Security Audit Report | Qty: 1 | Unit Price: 450.00 | Amount: 450.00
+
+Subtotal: 1350.00
+Discount: 100.00
+Tax: 100.00
+Total: 1350.00

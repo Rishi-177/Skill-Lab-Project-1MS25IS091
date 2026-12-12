@@ -1,0 +1,35 @@
+{
+  "layout": "text",
+  "invoice": {
+    "vendor": "Northwind Advisory LLC",
+    "invoice_number": "NW-2026-088",
+    "date_raw": "Nov 12, 2026",
+    "date": "2026-11-12",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Architecture Review",
+        "quantity": 6.0,
+        "unit_price": 150.0,
+        "amount": 900.0
+      },
+      {
+        "description": "Security Audit Report",
+        "quantity": 1.0,
+        "unit_price": 450.0,
+        "amount": 450.0
+      }
+    ],
+    "subtotal": 1350.0,
+    "discount": 100.0,
+    "tax": 100.0,
+    "other_charges": null,
+    "total": 1350.0,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": false,
+    "needs_review": false,
+    "flag_codes": []
+  }
+}

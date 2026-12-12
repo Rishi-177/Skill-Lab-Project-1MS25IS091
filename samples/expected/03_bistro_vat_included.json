@@ -1,0 +1,37 @@
+{
+  "layout": "text",
+  "invoice": {
+    "vendor": "Bistro Lumiere",
+    "invoice_number": "BL-4419",
+    "date_raw": "18.11.2026",
+    "date": "2026-11-18",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Tasting Menu",
+        "quantity": 1.0,
+        "unit_price": 65.0,
+        "amount": 65.0
+      },
+      {
+        "description": "Espresso",
+        "quantity": 2.0,
+        "unit_price": 10.0,
+        "amount": 20.0
+      }
+    ],
+    "subtotal": 85.0,
+    "discount": null,
+    "tax": 14.17,
+    "other_charges": null,
+    "total": 85.0,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": false,
+    "needs_review": true,
+    "flag_codes": [
+      "tax_included"
+    ]
+  }
+}

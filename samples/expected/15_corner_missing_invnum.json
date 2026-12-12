@@ -1,0 +1,37 @@
+{
+  "layout": "image",
+  "invoice": {
+    "vendor": "Corner Hardware",
+    "invoice_number": null,
+    "date_raw": "2026-10-29",
+    "date": "2026-10-29",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Brass Hinges (Pack)",
+        "quantity": 2.0,
+        "unit_price": 9.0,
+        "amount": 18.0
+      },
+      {
+        "description": "Wood Glue 250ml",
+        "quantity": 1.0,
+        "unit_price": 7.0,
+        "amount": 7.0
+      }
+    ],
+    "subtotal": 25.0,
+    "discount": null,
+    "tax": null,
+    "other_charges": null,
+    "total": 25.0,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": false,
+    "needs_review": true,
+    "flag_codes": [
+      "missing_invoice_number"
+    ]
+  }
+}

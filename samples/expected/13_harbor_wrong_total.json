@@ -1,0 +1,37 @@
+{
+  "layout": "image",
+  "invoice": {
+    "vendor": "Harbor Stationery",
+    "invoice_number": "HS-6104",
+    "date_raw": "2026-11-14",
+    "date": "2026-11-14",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Fountain Pen Ink",
+        "quantity": 2.0,
+        "unit_price": 18.0,
+        "amount": 36.0
+      },
+      {
+        "description": "Dot Grid Notebook",
+        "quantity": 4.0,
+        "unit_price": 11.0,
+        "amount": 44.0
+      }
+    ],
+    "subtotal": 80.0,
+    "discount": null,
+    "tax": 6.4,
+    "other_charges": null,
+    "total": 92.4,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": true,
+    "needs_review": true,
+    "flag_codes": [
+      "total_mismatch"
+    ]
+  }
+}

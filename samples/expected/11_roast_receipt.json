@@ -1,0 +1,41 @@
+{
+  "layout": "image",
+  "invoice": {
+    "vendor": "ROAST & CRUMB CAFE",
+    "invoice_number": "RC-8821",
+    "date_raw": "2026-11-20",
+    "date": "2026-11-20",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Oat Latte",
+        "quantity": 2.0,
+        "unit_price": 5.5,
+        "amount": 11.0
+      },
+      {
+        "description": "Almond Croissant",
+        "quantity": 1.0,
+        "unit_price": 4.5,
+        "amount": 4.5
+      },
+      {
+        "description": "Cold Brew",
+        "quantity": 3.0,
+        "unit_price": 4.0,
+        "amount": 12.0
+      }
+    ],
+    "subtotal": 27.5,
+    "discount": null,
+    "tax": 2.2,
+    "other_charges": null,
+    "total": 29.7,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": false,
+    "needs_review": false,
+    "flag_codes": []
+  }
+}

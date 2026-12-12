@@ -1,0 +1,1 @@
+"""Invoice Data Extractor package."""

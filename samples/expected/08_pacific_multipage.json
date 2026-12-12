@@ -1,0 +1,53 @@
+{
+  "layout": "digital_pdf",
+  "invoice": {
+    "vendor": "Pacific Freight Logistics",
+    "invoice_number": "PFL-3094",
+    "date_raw": "2026-11-01",
+    "date": "2026-11-01",
+    "currency": "CAD",
+    "line_items": [
+      {
+        "description": "Container Drayage",
+        "quantity": 2.0,
+        "unit_price": 400.0,
+        "amount": 800.0
+      },
+      {
+        "description": "Customs Brokerage",
+        "quantity": 1.0,
+        "unit_price": 150.0,
+        "amount": 150.0
+      },
+      {
+        "description": "Pallet Wrapping",
+        "quantity": 5.0,
+        "unit_price": 20.0,
+        "amount": 100.0
+      },
+      {
+        "description": "Cold Storage Holding",
+        "quantity": 2.0,
+        "unit_price": 75.0,
+        "amount": 150.0
+      },
+      {
+        "description": "Port Handling Fee",
+        "quantity": 1.0,
+        "unit_price": 50.0,
+        "amount": 50.0
+      }
+    ],
+    "subtotal": 1250.0,
+    "discount": null,
+    "tax": 64.25,
+    "other_charges": 35.0,
+    "total": 1349.25,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": false,
+    "needs_review": false,
+    "flag_codes": []
+  }
+}

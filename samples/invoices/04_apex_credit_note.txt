@@ -1,0 +1,10 @@
+Apex Hardware Co.
+Credit Note: CN-9012
+Date: 2026-10-05
+Currency: USD
+
+Returned Server Rack Shelf | Qty: 2 | Unit Price: -60.00 | Amount: -120.00
+
+Subtotal: -120.00
+Tax: -12.00
+Total Credit: -132.00

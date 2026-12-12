@@ -1,0 +1,11 @@
+Bistro Lumiere
+Receipt #: BL-4419
+Date: 18.11.2026
+Currency: EUR
+
+1 x Tasting Menu @ 65.00 = 65.00
+2 x Espresso @ 10.00 = 20.00
+
+Subtotal (VAT included): 85.00
+Included VAT (20%): 14.17
+Total Paid: 85.00

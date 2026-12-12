@@ -1,0 +1,29 @@
+{
+  "layout": "text",
+  "invoice": {
+    "vendor": "Apex Hardware Co.",
+    "invoice_number": "CN-9012",
+    "date_raw": "2026-10-05",
+    "date": "2026-10-05",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Returned Server Rack Shelf",
+        "quantity": 2.0,
+        "unit_price": -60.0,
+        "amount": -120.0
+      }
+    ],
+    "subtotal": -120.0,
+    "discount": null,
+    "tax": -12.0,
+    "other_charges": null,
+    "total": -132.0,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": false,
+    "needs_review": false,
+    "flag_codes": []
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "layout": "digital_pdf",
+  "invoice": {
+    "vendor": "Metro Office Depot",
+    "invoice_number": "MOD-5521",
+    "date_raw": "15 Oct 2026",
+    "date": "2026-10-15",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Ergonomic Desk Chair",
+        "quantity": 2.0,
+        "unit_price": 220.0,
+        "amount": 440.0
+      },
+      {
+        "description": "Monitor Arm Dual",
+        "quantity": 3.0,
+        "unit_price": 80.0,
+        "amount": 240.0
+      }
+    ],
+    "subtotal": 650.0,
+    "discount": null,
+    "tax": 52.0,
+    "other_charges": null,
+    "total": 715.0,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": true,
+    "needs_review": true,
+    "flag_codes": [
+      "subtotal_mismatch",
+      "total_mismatch"
+    ]
+  }
+}

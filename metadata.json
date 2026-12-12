@@ -1,0 +1,6 @@
+{
+  "name": "Invoice Data Extractor",
+  "description": "Upload an invoice or receipt (PDF, PNG, JPG) or paste its text, extract structured JSON with Gemini, flag inconsistencies, edit fields, and export CSV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

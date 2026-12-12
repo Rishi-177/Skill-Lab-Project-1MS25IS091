@@ -1,0 +1,38 @@
+{
+  "layout": "scanned_pdf",
+  "invoice": {
+    "vendor": "SUMMIT BUILDERS SUPPLY",
+    "invoice_number": "SBS-1182",
+    "date_raw": "2026-08-19",
+    "date": "2026-08-19",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Cedar Lumber 2x4",
+        "quantity": 10.0,
+        "unit_price": 12.0,
+        "amount": 130.0
+      },
+      {
+        "description": "Galvanized Nails",
+        "quantity": 2.0,
+        "unit_price": 15.0,
+        "amount": 30.0
+      }
+    ],
+    "subtotal": 160.0,
+    "discount": null,
+    "tax": 16.0,
+    "other_charges": null,
+    "total": 185.0,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": true,
+    "needs_review": true,
+    "flag_codes": [
+      "line_item_mismatch",
+      "total_mismatch"
+    ]
+  }
+}

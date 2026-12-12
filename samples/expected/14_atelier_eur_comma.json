@@ -1,0 +1,35 @@
+{
+  "layout": "image",
+  "invoice": {
+    "vendor": "Atelier Nord GmbH",
+    "invoice_number": "AN-2026-312",
+    "date_raw": "17.11.2026",
+    "date": "2026-11-17",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Design System Workshop",
+        "quantity": 1.0,
+        "unit_price": 1000.0,
+        "amount": 1000.0
+      },
+      {
+        "description": "Typography License",
+        "quantity": 1.0,
+        "unit_price": 250.0,
+        "amount": 250.0
+      }
+    ],
+    "subtotal": 1250.0,
+    "discount": null,
+    "tax": 237.5,
+    "other_charges": null,
+    "total": 1487.5,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": false,
+    "needs_review": false,
+    "flag_codes": []
+  }
+}

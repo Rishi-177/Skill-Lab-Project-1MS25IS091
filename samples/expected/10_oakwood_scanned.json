@@ -1,0 +1,35 @@
+{
+  "layout": "scanned_pdf",
+  "invoice": {
+    "vendor": "Oakwood Dental Clinic",
+    "invoice_number": "ODC-409",
+    "date_raw": "22/11/2026",
+    "date": "2026-11-22",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Routine Checkup",
+        "quantity": 1.0,
+        "unit_price": 80.0,
+        "amount": 80.0
+      },
+      {
+        "description": "Hygiene Cleaning",
+        "quantity": 1.0,
+        "unit_price": 60.0,
+        "amount": 60.0
+      }
+    ],
+    "subtotal": 140.0,
+    "discount": 20.0,
+    "tax": null,
+    "other_charges": null,
+    "total": 120.0,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": false,
+    "needs_review": false,
+    "flag_codes": []
+  }
+}

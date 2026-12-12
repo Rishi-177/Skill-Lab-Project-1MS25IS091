@@ -1,0 +1,38 @@
+{
+  "layout": "text",
+  "invoice": {
+    "vendor": "ACME Supplies",
+    "invoice_number": "INV-2041",
+    "date_raw": "2026-11-18",
+    "date": "2026-11-18",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Widgets",
+        "quantity": 4.0,
+        "unit_price": null,
+        "amount": 40.0
+      },
+      {
+        "description": "Cables",
+        "quantity": 2.0,
+        "unit_price": null,
+        "amount": 15.0
+      }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "tax": 5.0,
+    "other_charges": null,
+    "total": 62.0,
+    "is_invoice": true
+  },
+  "expected_validation": {
+    "has_mismatch": true,
+    "needs_review": true,
+    "mismatch_reason": "Mismatch: items plus tax = 60.00, total reads 62.00. Flagged for human review before export.",
+    "flag_codes": [
+      "total_mismatch"
+    ]
+  }
+}

@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville:wght@400;700&family=Source+Code+Pro:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/static/styles.css" />
@@ -21,9 +21,7 @@
       <div class="container topbar-inner">
         <a href="/" class="brand-title">Invoice Data Extractor</a>
         <nav class="topbar-nav" aria-label="Page sections">
-          <a href="#input-screen" class="nav-link" data-nav-target="input-screen">Extractor</a>
-          <a href="#section-workflow" class="nav-link" data-nav-target="section-workflow">How It Works</a>
-          <a href="#section-validation" class="nav-link" data-nav-target="section-validation">Validation</a>
+          <a href="#section-workflow" class="nav-link" data-nav-target="section-workflow">How it works</a>
           <a href="#section-security" class="nav-link" data-nav-target="section-security">Security</a>
         </nav>
         <div class="topbar-actions">
@@ -40,11 +38,11 @@
 
     <main class="container main-content">
       <!-- INPUT SCREEN -->
-      <section id="input-screen" aria-labelledby="input-heading">
+      <section id="input-screen" class="extractor-section" aria-labelledby="input-heading">
         <div class="page-intro">
-          <h1 id="input-heading" class="display-title">Extract &amp; verify invoice data</h1>
+          <h1 id="input-heading" class="page-title">Extract &amp; verify invoice data</h1>
           <p class="lede">
-            Upload a PDF, PNG, or JPG invoice, or paste raw text to verify totals before CSV export.
+            Upload a PDF, PNG, or JPG invoice, or paste raw text to verify arithmetic and dates before CSV export.
           </p>
         </div>
 
@@ -52,7 +50,7 @@
           <!-- Left: File Drop Zone -->
           <div class="card input-card">
             <div class="card-header">
-              <h2 class="section-heading">Upload document</h2>
+              <h2 class="card-title">Upload document</h2>
               <span class="caption-text">PDF, PNG, or JPG · max 10 MB, 10 pages</span>
             </div>
 
@@ -107,7 +105,7 @@
           <!-- Right: Paste Box + Sample Buttons -->
           <div class="card input-card">
             <div class="card-header">
-              <h2 class="section-heading">Paste invoice text</h2>
+              <h2 class="card-title">Paste invoice text</h2>
               <span class="caption-text">Try a sample or paste your own text</span>
             </div>
 
@@ -158,7 +156,7 @@
       <section id="review-screen" class="hidden" aria-labelledby="review-heading">
         <div class="review-header">
           <div>
-            <h1 id="review-heading" class="headline-title">Review extracted invoice</h1>
+            <h1 id="review-heading" class="page-title">Review extracted invoice</h1>
             <p id="review-source-meta" class="caption-text"></p>
           </div>
           <div class="review-actions">
@@ -176,11 +174,24 @@
           <span id="review-error-text" class="alert-message"></span>
         </div>
 
+        <!-- Mismatch & Validation Banner on Top -->
+        <div id="validation-banner" class="validation-banner" role="region" aria-live="polite">
+          <div class="validation-top">
+            <div class="validation-status-row">
+              <span id="status-chip" class="status-chip"></span>
+              <span id="confidence-text" class="confidence-text"></span>
+            </div>
+            <span id="sync-indicator" class="sync-indicator hidden">Revalidating...</span>
+          </div>
+          <p id="mismatch-reason" class="mismatch-reason hidden"></p>
+          <ul id="flags-list" class="flags-list"></ul>
+        </div>
+
         <div class="split-grid review-grid">
           <!-- Left Column: Original Document -->
           <div class="card preview-card">
             <div class="card-header preview-header">
-              <h2 class="section-heading">Original document</h2>
+              <h2 class="card-title">Original document</h2>
               <button
                 id="btn-toggle-pdf-text"
                 type="button"
@@ -192,25 +203,11 @@
             <div id="original-viewer" class="original-viewer"></div>
           </div>
 
-          <!-- Right Column: Validation Banner + Fields + Line Items -->
+          <!-- Right Column: Extracted Fields + Line Items -->
           <div class="review-right">
-            <!-- Mismatch & Validation Banner -->
-            <div id="validation-banner" class="validation-banner" role="region" aria-live="polite">
-              <div class="validation-top">
-                <div class="validation-status-row">
-                  <span id="status-chip" class="status-chip"></span>
-                  <span id="confidence-text" class="confidence-text"></span>
-                </div>
-                <span id="sync-indicator" class="sync-indicator hidden">Revalidating...</span>
-              </div>
-              <p id="mismatch-reason" class="mismatch-reason hidden"></p>
-              <ul id="flags-list" class="flags-list"></ul>
-            </div>
-
-            <!-- Extracted Fields -->
             <div class="card fields-card">
               <div class="card-header">
-                <h2 class="section-heading">Invoice details</h2>
+                <h2 class="card-title">Invoice details</h2>
                 <span id="edit-mode-hint" class="caption-text hidden">
                   Editing triggers live server revalidation
                 </span>
@@ -231,8 +228,8 @@
 
                 <div class="field-item">
                   <label class="field-label" for="field-date_raw">Printed Date (Raw)</label>
-                  <div id="view-date_raw" class="field-value"></div>
-                  <input id="field-date_raw" data-field="date_raw" type="text" class="text-input hidden" />
+                  <div id="view-date_raw" class="field-value mono-value"></div>
+                  <input id="field-date_raw" data-field="date_raw" type="text" class="text-input mono-value hidden" />
                 </div>
 
                 <div class="field-item">
@@ -243,8 +240,8 @@
 
                 <div class="field-item">
                   <label class="field-label" for="field-currency">Currency (ISO 4217)</label>
-                  <div id="view-currency" class="field-value mono-value"></div>
-                  <input id="field-currency" data-field="currency" type="text" maxlength="6" placeholder="USD" class="text-input mono-value hidden" />
+                  <div id="view-currency" class="field-value"></div>
+                  <input id="field-currency" data-field="currency" type="text" maxlength="6" placeholder="USD" class="text-input hidden" />
                 </div>
 
                 <div class="field-item">
@@ -282,7 +279,7 @@
             <!-- Line Items -->
             <div class="card line-items-card">
               <div class="card-header line-items-header">
-                <h2 class="section-heading">Line items</h2>
+                <h2 class="card-title">Line items</h2>
                 <button id="btn-add-line" type="button" class="btn btn-secondary btn-sm hidden">
                   Add line item
                 </button>
@@ -311,88 +308,45 @@
         </div>
       </section>
 
-      <!-- EDITORIAL SECTIONS (shown on Input screen) -->
+      <!-- CONCISE INFO SECTIONS (shown on Input screen) -->
       <div id="landing-sections" class="landing-sections">
-        <section id="section-workflow" class="editorial-section" aria-labelledby="workflow-heading">
+        <section id="section-workflow" class="info-section" aria-labelledby="workflow-heading">
           <div class="section-intro">
-            <span class="overline">01 · Pipeline</span>
-            <h2 id="workflow-heading" class="headline-title">How local-first extraction works</h2>
+            <h2 id="workflow-heading" class="section-title">How it works</h2>
             <p class="body-prose">
-              Every uploaded document is inspected and sanitized on this server before reaching the model, transcribed strictly as printed, and audited deterministically in Python.
+              Never trust an invoice total without proof. Every upload is sanitized on this server, transcribed verbatim into structured JSON, and audited with deterministic Python Decimal math before you export CSV.
             </p>
           </div>
 
           <div class="steps-grid">
-            <article class="step-card">
-              <span class="step-index">Step 01</span>
-              <h3 class="section-heading">Local parse &amp; sanitize</h3>
+            <article class="card step-card">
+              <h3 class="card-title">1. Local pre-parse</h3>
               <p class="step-copy">
-                Magic bytes (<code class="inline-code">%PDF-</code>, PNG, JPEG), 10 MB size, and 10-page limits are checked first. Digital PDFs are parsed locally with <code class="inline-code">pdfplumber</code>; images are EXIF-oriented, resized, and stripped of metadata.
+                Digital PDFs extract text via pdfplumber; scanned PDFs stay as PDF; images are EXIF-oriented, resized, and stripped of metadata via Pillow.
               </p>
             </article>
 
-            <article class="step-card">
-              <span class="step-index">Step 02</span>
-              <h3 class="section-heading">Verbatim transcription</h3>
+            <article class="card step-card">
+              <h3 class="card-title">2. Verbatim extraction</h3>
               <p class="step-copy">
-                Gemini extracts printed fields into a Pydantic schema (<code class="inline-code">gemini-4-hydrogen</code> with automatic free-tier fallback to <code class="inline-code">gemini-3.5-flash-lite</code>) without inventing, summing, or correcting figures.
+                Gemini transcribes printed text into a typed schema without calculating or fixing numbers, using free-tier fallback automatically if primary quota fills.
               </p>
             </article>
 
-            <article class="step-card">
-              <span class="step-index">Step 03</span>
-              <h3 class="section-heading">Audit &amp; CSV export</h3>
+            <article class="card step-card">
+              <h3 class="card-title">3. Decimal audit &amp; CSV</h3>
               <p class="step-copy">
-                Python <code class="inline-code">Decimal</code> checks verify totals and dates within <code class="inline-code">0.02</code> tolerance. Edit any field inline with live server revalidation, then download a UTF-8-SIG spreadsheet.
+                Server rules check 0.02 tolerance, line math, dates, and VAT-included totals. Edit fields inline with live revalidation, then export UTF-8-SIG CSV.
               </p>
             </article>
           </div>
         </section>
 
-        <section id="section-validation" class="editorial-section" aria-labelledby="validation-heading">
+        <section id="section-security" class="info-section" aria-labelledby="security-heading">
           <div class="section-intro">
-            <span class="overline">02 · Audit Logic</span>
-            <h2 id="validation-heading" class="headline-title">Deterministic validation rules</h2>
+            <h2 id="security-heading" class="section-title">Security</h2>
             <p class="body-prose">
-              All arithmetic and date normalization runs solely on the server using exact <code class="inline-code">Decimal</code> math. Confidence starts at <code class="inline-code">100%</code> and deducts <code class="inline-code">0.25</code> per error and <code class="inline-code">0.10</code> per warning.
-            </p>
-          </div>
-
-          <div class="rules-grid">
-            <div class="rule-panel">
-              <div class="rule-panel-head">
-                <span class="status-chip chip-error">Errors · −0.25 each</span>
-                <span class="caption-text">Blocks clean status until resolved</span>
-              </div>
-              <ul class="rule-list">
-                <li>Missing required <code class="inline-code">vendor</code>, <code class="inline-code">invoice_number</code>, <code class="inline-code">date</code>, or <code class="inline-code">total</code>.</li>
-                <li>Unparseable or invalid calendar date (such as <code class="inline-code">2026-02-30</code>).</li>
-                <li>Printed <code class="inline-code">subtotal</code> differs from sum of line amounts beyond <code class="inline-code">0.02</code>.</li>
-                <li><code class="inline-code">base − discount + tax + other_charges</code> differs from <code class="inline-code">total</code> beyond <code class="inline-code">0.02</code>.</li>
-              </ul>
-            </div>
-
-            <div class="rule-panel">
-              <div class="rule-panel-head">
-                <span class="status-chip chip-warning">Warnings · −0.10 each</span>
-                <span class="caption-text">Flagged for human verification</span>
-              </div>
-              <ul class="rule-list">
-                <li>Line item <code class="inline-code">quantity × unit_price</code> differs from line <code class="inline-code">amount</code>.</li>
-                <li>Ambiguous numeric dates like <code class="inline-code">04/05/2026</code> (day vs month unclear).</li>
-                <li>Missing or non-ISO 4217 currency code, or unverifiable total.</li>
-                <li>Tax-included receipts where <code class="inline-code">base</code> matches <code class="inline-code">total</code> (replaces total error).</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="section-security" class="editorial-section" aria-labelledby="security-heading">
-          <div class="section-intro">
-            <span class="overline">03 · Security &amp; Privacy</span>
-            <h2 id="security-heading" class="headline-title">Zero-trust document handling</h2>
-            <p class="body-prose">
-              Built for untrusted files without a database. Uploads stay in volatile memory only for the duration of your request.
+              Built for untrusted files without a database. Uploads stay in volatile memory only during your request.
             </p>
           </div>
 
@@ -400,25 +354,19 @@
             <li class="security-item">
               <div class="security-item-title">In-memory processing &amp; zero content logging</div>
               <p class="security-item-desc">
-                Files and pasted invoices are never written to disk or persisted in a database. Server logs record only model status codes and quota scopes—never API keys or invoice text.
+                Magic bytes, 10 MB size, and 10-page limits are enforced before extraction. Nothing is written to disk, and server logs never store invoice contents or API keys.
               </p>
             </li>
             <li class="security-item">
               <div class="security-item-title">Prompt-injection boundary &amp; text-only DOM</div>
               <p class="security-item-desc">
-                Extracted text is isolated inside <code class="inline-code">&lt;untrusted_document_content&gt;</code> tags, and the browser renders every field exclusively via <code class="inline-code">textContent</code> under a strict Content Security Policy.
+                Document text is isolated as untrusted data, and the browser renders every extracted value via textContent only under a strict Content Security Policy.
               </p>
             </li>
             <li class="security-item">
-              <div class="security-item-title">Spreadsheet-safe CSV formula neutralization</div>
+              <div class="security-item-title">Spreadsheet-safe CSV &amp; proxy-safe rate limits</div>
               <p class="security-item-desc">
-                Text columns neutralize leading <code class="inline-code">=</code>, <code class="inline-code">+</code>, <code class="inline-code">-</code>, <code class="inline-code">@</code>, tab, and carriage-return characters to prevent spreadsheet injection, while negative credit-note amounts remain numeric.
-              </p>
-            </li>
-            <li class="security-item">
-              <div class="security-item-title">Proxy-safe sliding-window rate limiting</div>
-              <p class="security-item-desc">
-                Per-IP extraction rate limits inspect trusted reverse-proxy hops from the right of <code class="inline-code">X-Forwarded-For</code> so spoofed client headers cannot bypass limits.
+                Formula characters are neutralized in text cells only while keeping negative credit-note numbers numeric, and per-IP rate limits inspect trusted reverse-proxy hops safely.
               </p>
             </li>
           </ul>
@@ -433,9 +381,7 @@
           <span class="caption-text">FastAPI · Decimal validation · Zero persistence</span>
         </div>
         <div class="footer-links">
-          <a href="#input-screen" class="nav-link" data-nav-target="input-screen">Top</a>
-          <a href="#section-workflow" class="nav-link" data-nav-target="section-workflow">How It Works</a>
-          <a href="#section-validation" class="nav-link" data-nav-target="section-validation">Validation</a>
+          <a href="#section-workflow" class="nav-link" data-nav-target="section-workflow">How it works</a>
           <a href="#section-security" class="nav-link" data-nav-target="section-security">Security</a>
         </div>
       </div>
@@ -444,7 +390,7 @@
     <!-- Export Confirmation Modal (when flags remain) -->
     <div id="export-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-dialog">
-        <h2 id="modal-title" class="section-heading">Flags remain on this invoice</h2>
+        <h2 id="modal-title" class="card-title">Flags remain on this invoice</h2>
         <p id="modal-description" class="modal-body"></p>
         <div class="modal-actions">
           <button id="btn-modal-cancel" type="button" class="btn btn-secondary">

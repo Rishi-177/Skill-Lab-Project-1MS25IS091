@@ -95,6 +95,7 @@
   const reviewScreen = document.getElementById("review-screen");
   const btnNewInvoice = document.getElementById("btn-new-invoice");
   const navLinks = document.querySelectorAll("[data-nav-target]");
+  const topNavLinks = document.querySelectorAll(".topbar-nav .nav-link");
 
   const dropZone = document.getElementById("drop-zone");
   const fileInput = document.getElementById("file-input");
@@ -378,6 +379,16 @@
     }
   });
 
+  function setActiveTopNav(targetId) {
+    topNavLinks.forEach(function (link) {
+      if (link.getAttribute("data-nav-target") === targetId) {
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
+      }
+    });
+  }
+
   function resetToInputScreen() {
     if (state.validateTimer) {
       clearTimeout(state.validateTimer);
@@ -402,6 +413,7 @@
   // New Invoice / Reset
   btnNewInvoice.addEventListener("click", function () {
     resetToInputScreen();
+    setActiveTopNav(null);
     window.scrollTo({ top: 0, behavior: "auto" });
   });
 
@@ -413,14 +425,11 @@
       if (!reviewScreen.classList.contains("hidden")) {
         resetToInputScreen();
       }
+      setActiveTopNav(targetId);
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
         e.preventDefault();
-        if (targetId === "input-screen") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
   });
